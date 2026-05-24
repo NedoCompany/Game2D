@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>2D Игра со строительством</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Моя 2D игра</h1>
+
+        <!-- Модальное окно промокода -->
+        <div id="promo-modal" class="modal">
+            <div class="modal-content">
+                <h3>Введите промокод для разблокировки владельцев</h3>
+                <input type="text" id="promo-input" placeholder="Введите промокод">
+                <button onclick="checkPromo()">Активировать</button>
+                <p id="promo-message"></p>
+            </div>
+        </div>
+
+        <!-- Панель выбора элементов -->
+        <div class="tools">
+            <button onclick="setActiveTile('grass')">Трава</button>
+            <button onclick="setActiveTile('player1')">Игрок 1</button>
+            <button onclick="setActiveTile('player2')">Игрок 2</button>
+            <!-- Владельцы изначально скрыты -->
+            <button id="owner1-btn" onclick="setActiveTile('owner1')" style="display:none">Владелец 1</button>
+            <button id="owner2-btn" onclick="setActiveTile('owner2')" style="display:none">Владелец 2</button>
+            <button id="owner3-btn" onclick="setActiveTile('owner3')" style="display:none">Владелец 3</button>
+            <button id="owner4-btn" onclick="setActiveTile('owner4')" style="display:none">Владелец 4</button>
+        </div>
+
+
+        <!-- Игровое поле -->
+        <div id="game-grid"></div>
+
+        <!-- Управление серверами -->
+        <div class="server-controls">
+            <h3>Управление серверами</h3>
+            <input type="text" id="server-name" placeholder="Название сервера">
+            <button onclick="saveServerLocally(document.getElementById('server-name').value)">Создать сервер</button>
+            <button onclick="loadServerLocally(document.getElementById('server-name').value)">Загрузить сервер</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
